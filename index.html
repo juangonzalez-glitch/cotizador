@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cotizador Taraborelli Caballito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de escritorio para cotizar frente al cliente
+   IDEA la hoja de cotización del concesionario: franja roja, números grandes, todo calculado
+   PICTURE barra de composición del precio en calle: anticipo + financiado + gastos del crédito
+   COLOUR blanco, tinta negra, rojo Fiat dominante, grafito de apoyo
+   TYPE Archivo ancho 800 para títulos y cifras + Inter
+   LAYOUT laptop: controles a la izquierda, resultado grande a la derecha, tabla abajo; teléfono: título, resultado, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#5b5f66,#a4a8ae);--line:light-dark(#e3e4e6,#2c2e33);--soft:light-dark(#f5f5f6,#1b1c20);--red:#c8102e;--red2:light-dark(#fbe7ea,#3a1218);--ok:light-dark(#1f2a33,#dfe6ec);--fin:light-dark(#2f3a45,#8fa3b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--red);color:#fff;padding:18px max(4vw,16px) 16px}
+.top h1{font:800 clamp(26px,4vw,40px)/1.05 Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:14px;opacity:.92}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.money{position:relative}.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}.money input{padding-left:26px;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;font-weight:500}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--red)}
+.res h2{font:800 clamp(30px,5vw,52px)/1.05 Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:2px 0 6px;white-space:normal}
+.res .k{font-size:14px;color:var(--mut);margin:0}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:14px 0}
+.big div{border-top:3px solid var(--ink);padding-top:6px}
+.big b{display:block;font:800 clamp(20px,2.6vw,28px)/1.1 Archivo,Inter,sans-serif;font-stretch:112%;white-space:nowrap}
+.big span{font-size:13px;color:var(--mut)}
+.bar{display:flex;height:54px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0 6px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;transition:flex-basis .35s}
+.b-ant{background:var(--ink);color:var(--bg)!important}.b-fin{background:var(--red)}.b-gas{background:var(--fin)}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.desg{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.desg td{padding:5px 0;border-bottom:1px solid var(--line)}.desg td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.desg tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.alert{background:var(--red2);color:var(--ink);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:15px;margin-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:hover{filter:brightness(.95)}
+.tabs{display:flex;gap:6px;margin:30px 0 0;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.filt{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0 4px;font-size:14px}
+.filt select{width:auto}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:right;font-weight:600;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--soft);position:sticky;top:0}
+.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t th:first-child,.t td:first-child,.t th:nth-child(2),.t td:nth-child(2){text-align:left}
+.t tbody tr{cursor:pointer}.t tbody tr:hover{background:var(--soft)}
+.t tr.sel{outline:2px solid var(--red);outline-offset:-2px}
+.t tr.grp td{background:var(--soft);font-weight:700;text-align:left;cursor:default}
+.no{color:var(--red);font-weight:600}.si{font-weight:600}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--mut)}
+.foot{font-size:13px;color:var(--mut);margin-top:16px;line-height:1.6}
+textarea{position:absolute;left:-9999px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:10}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:12px;max-width:760px;width:100%;padding:18px}
+.mbox h3{font:800 24px/1.1 Archivo,Inter,sans-serif;font-stretch:112%;margin:0 0 10px}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px}
+.mbox img{width:100%;border:1px solid var(--line);border-radius:6px;margin-top:12px;display:block}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Cotizador de financiación</h1>
+  <p id="src"></p>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <form class="panel" id="f" autocomplete="off">
+      <label for="q">Buscar unidad</label>
+      <input id="q" placeholder="Ej: cronos, toro volcano, 600">
+      <label for="u">Unidad</label>
+      <select id="u"></select>
+      <div class="hint" id="uinfo"></div>
+      <label for="pv">Precio de venta de la unidad</label>
+      <div class="money"><input id="pv" inputmode="numeric"></div>
+      <div class="hint">Viene con el Precio Taraborelli. Cambialo si hay descuento o sobreprecio.</div>
+      <label for="ant">Anticipo en efectivo</label>
+      <div class="money"><input id="ant" inputmode="numeric"></div>
+      <label for="usd">Usado en parte de pago</label>
+      <div class="money"><input id="usd" inputmode="numeric" placeholder="0"></div>
+      <div class="chk"><input type="checkbox" id="pat" checked><span>Patenta Taraborelli (incluye patentamiento)</span></div>
+      <div class="btns"><button type="button" id="reset">Limpiar</button></div>
+    </form>
+    <section class="res" aria-live="polite">
+      <p class="k" id="rk"></p>
+      <h2 id="rh"></h2>
+      <div class="big" id="big"></div>
+      <div class="bar" id="bar"></div>
+      <div class="legend"><span><i class="b-ant"></i>Anticipo + usado</span><span><i class="b-fin"></i>Financiado neto</span><span><i class="b-gas"></i>Prenda + quebranto</span></div>
+      <div id="alert"></div>
+      <table class="desg" id="desg"></table>
+      <div class="btns"><button type="button" class="pri" id="pres">Armar presupuesto</button><button type="button" id="copy">Copiar texto</button><span class="hint" id="copied"></span></div>
+    </section>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t1" aria-selected="true">Productos para esta unidad</button>
+    <button type="button" role="tab" id="t2" aria-selected="false">¿A qué unidad llega con este anticipo?</button>
+  </div>
+  <div id="v1">
+    <div class="filt"><label class="chk" style="margin:0"><input type="checkbox" id="only">Solo los que le alcanzan</label><span class="hint">Tocá una fila para verla arriba.</span></div>
+    <div class="scroll"><table class="t" id="tp"></table></div>
+  </div>
+  <div id="v2" hidden>
+    <div class="filt">
+      <span>Mostrar</span>
+      <select id="grp"><option value="0km">0km de lista</option><option value="pat">Patentados (oferta)</option><option value="all">Todas</option></select>
+      <label class="chk" style="margin:0"><input type="checkbox" id="stk" checked>Solo con stock</label>
+    </div>
+    <div class="scroll"><table class="t" id="tu"></table></div>
+  </div>
+  <p class="foot" id="foot"></p>
+  <textarea id="ta" aria-hidden="true"></textarea>
+  <div class="modal" id="mod" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="mbox">
+      <h3 id="mt">Presupuesto para el cliente</h3>
+      <div class="mrow">
+        <div><label for="cli">Cliente</label><input id="cli" placeholder="Nombre del cliente"></div>
+        <div><label for="ven">Vendedor</label><input id="ven" placeholder="Tu nombre"></div>
+        <div><label for="tel">Teléfono del vendedor</label><input id="tel" inputmode="tel" placeholder="11 1234-5678"></div>
+      </div>
+      <div class="btns"><button type="button" class="pri" id="dpng">Descargar imagen</button><button type="button" id="dpdf">Descargar PDF</button><button type="button" id="ctx">Copiar texto</button><button type="button" id="mclose">Cerrar</button><span class="hint" id="mmsg"></span></div>
+      <div class="hint" id="mhint">En el celular también podés mantener apretada la imagen para guardarla o compartirla.</div>
+      <img id="pimg" alt="Vista del presupuesto">
+    </div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const SRC='Lista: Circular Comercial 74/2026 Noviembre (vig. 07/11/2026) · Financiación: Circular FCA N° 018.26 Noviembre 2026';
+const UNITS=[{"c":"00-341-AB1-0","n":"MOBI TREKKING 1.0","s":2,"o":30440000,"p":27478188,"f":1217600,"t":1826400,"d":false,"g":"0km"},{"c":"00-341-ABB-0","n":"MOBI TREKKING 1.0 MT","s":2,"o":30440000,"p":27478188,"f":1217600,"t":1826400,"d":false,"g":"0km"},{"c":"00-358-AF2-1","n":"ARGO DRIVE 1.3L MT MY26","s":16,"o":36010000,"p":26474552,"f":1440400,"t":2160600,"d":false,"g":"0km"},{"c":"00-358-AFK-1","n":"ARGO DRIVE 1.3 CVT MY26","s":7,"o":38300000,"p":29146300,"f":1532000,"t":2298000,"d":false,"g":"0km"},{"c":"00-359-AL2-1","n":"CRONOS LIKE 1.3 GSE MY26","s":4,"o":37790000,"p":29733172,"f":1511600,"t":2267400,"d":false,"g":"0km"},{"c":"00-359-AF2-1","n":"CRONOS DRIVE 1.3 GSE PACK PLUS(OPTAQZ)MY26","s":22,"o":44460000,"p":31344300,"f":1778400,"t":2667600,"d":true,"g":"0km"},{"c":"00-359-AFK-1","n":"CRONOS DRIVE 1.3 GSE CVT PACK PLUS (OPT AQZ) MY26","s":10,"o":46150000,"p":32535750,"f":1846000,"t":2769000,"d":false,"g":"0km"},{"c":"00-359-AHK-1","n":"CRONOS PRECISION 1.3 GSE CVT MY26","s":13,"o":46680000,"p":35714868,"f":1867200,"t":2800800,"d":false,"g":"0km"},{"c":"00-359-AK2-1","n":"CRONOS DRIVE PLUS 1.3 MT MY27","s":22,"o":40430000,"p":31458583,"f":1617200,"t":2425800,"d":false,"g":"0km"},{"c":"00-364-B24-2","n":"FIAT 600 MHEV 1.2 AT","s":26,"o":49340000,"p":37261568,"f":1973600,"t":2960400,"d":false,"g":"0km"},{"c":"00-363-BM4-1","n":"PULSE DRIVE 1.3 MT5 (MY26)","s":5,"o":45240000,"p":31894200,"f":1809600,"t":2714400,"d":false,"g":"0km"},{"c":"00-363-BN6-1","n":"PULSE DRIVE 1.3 CVT (MY26)","s":2,"o":45890000,"p":34518458,"f":1835600,"t":2753400,"d":false,"g":"0km"},{"c":"00-363-BP2-1","n":"PULSE AUDACE 1.0T CVT (MY26)","s":4,"o":49090000,"p":38830190,"f":1963600,"t":2945400,"d":false,"g":"0km"},{"c":"00-363-BR2-1","n":"PULSE IMPETUS 1.0T CVT (MY26)","s":3,"o":50780000,"p":38856856,"f":2031200,"t":3046800,"d":false,"g":"0km"},{"c":"00-363-BSY-1","n":"PULSE ABARTH T270 AT6 (MY26)","s":0,"o":51720000,"p":43351704,"f":2068800,"t":3103200,"d":false,"g":"0km"},{"c":"00-376-BM8-1","n":"FASTBACK TURBO 270 AT6 (MY26)","s":12,"o":55880000,"p":40278304,"f":2235200,"t":3352800,"d":false,"g":"0km"},{"c":"00-376-BN8-1","n":"FASTBACK ABARTH T270 AT6 (MY26)","s":2,"o":57430000,"p":44186642,"f":2297200,"t":3445800,"d":false,"g":"0km"},{"c":"00-265-4PN-1","n":"FIORINO ENDURANCE 1.3L MT","s":18,"o":35550000,"p":27917415,"f":1422000,"t":2133000,"d":false,"g":"0km"},{"c":"00-281-CKV-1","n":"STRADA FREEDOM 1.3 8V Cabina simple 1.3 8V MT","s":2,"o":39330000,"p":32628168,"f":1573200,"t":2359800,"d":false,"g":"0km"},{"c":"00-281-DKV-1","n":"STRADA FREEDOM 1.3 8V CD","s":4,"o":45580000,"p":33182240,"f":1823200,"t":2734800,"d":false,"g":"0km"},{"c":"00-281-DLW-1","n":"STRADA VOLCANO 1.3 8V CD CVT","s":4,"o":48660000,"p":34378290,"f":1946400,"t":2919600,"d":false,"g":"0km"},{"c":"00-281-DNX-1","n":"STRADA RANCH T200 CVT","s":5,"o":54180000,"p":41610240,"f":2167200,"t":3250800,"d":true,"g":"0km"},{"c":"00-281-DMX-1","n":"STRADA ULTRA T200 CD CVT","s":4,"o":54340000,"p":39396500,"f":2173600,"t":3260400,"d":false,"g":"0km"},{"c":"00-226-5R9-2","n":"TORO FREEDOM 1.3T AT6 4X2 MY26","s":8,"o":57410000,"p":42207832,"f":2296400,"t":3444600,"d":false,"g":"0km"},{"c":"00-226-5S9-2","n":"TORO VOLCANO 1.3T AT6 4X2 MY26","s":11,"o":63140000,"p":45334520,"f":2525600,"t":3788400,"d":false,"g":"0km"},{"c":"00-226-5ST-2","n":"TORO VOLCANO 2.2 TD AT9 4x4 MY26","s":2,"o":66080000,"p":53597488,"f":2643200,"t":3964800,"d":false,"g":"0km"},{"c":"00-579-1C4-3","n":"TITANO ENDURANCE MT","s":0,"o":52380000,"p":43758252,"f":2095200,"t":3142800,"d":false,"g":"0km"},{"c":"00-579-1C5-3","n":"TITANO ENDURANCE MT 4WD","s":6,"o":61180000,"p":52168186,"f":2447200,"t":3670800,"d":false,"g":"0km"},{"c":"00-579-1H5-3","n":"TITANO FREEDOM MT 4WD","s":15,"o":67360000,"p":48458784,"f":2694400,"t":4041600,"d":false,"g":"0km"},{"c":"00-579-1H6-3","n":"TITANO FREEDOM PLUS AT8 AWD","s":11,"o":69050000,"p":56496710,"f":2762000,"t":4143000,"d":false,"g":"0km"},{"c":"00-579-1N6-3","n":"TITANO RANCH AT AWD","s":7,"o":72370000,"p":59213134,"f":2894800,"t":4342200,"d":false,"g":"0km"},{"c":"PAT","n":"MOBI TREKKING 1.0 MT · patentado 2026","s":null,"o":30440000,"p":26478188,"f":1217600,"t":1826400,"d":false,"g":"pat"},{"c":"PAT","n":"ARGO DRIVE 1.3L CVT MY26 · patentado 2026","s":null,"o":38300000,"p":28146300,"f":1532000,"t":2298000,"d":false,"g":"pat"},{"c":"PAT","n":"CRONOS LIKE 1.3 GSE MY26 · patentado 2026","s":null,"o":37790000,"p":28733172,"f":1511600,"t":2267400,"d":false,"g":"pat"},{"c":"PAT","n":"CRONOS DRIVE 1.3 GSE PACK PLUS MY26 · patentado 2026","s":null,"o":44460000,"p":30344300,"f":1778400,"t":2667600,"d":false,"g":"pat"},{"c":"PAT","n":"FIORINO ENDURANCE 1.3L MT · patentado 2026","s":null,"o":35550000,"p":26917415,"f":1422000,"t":2133000,"d":false,"g":"pat"},{"c":"PAT","n":"STRADA FREEDOM 1.3 8V CD · patentado 2026","s":null,"o":45580000,"p":32182240,"f":1823200,"t":2734800,"d":false,"g":"pat"},{"c":"PAT","n":"FASTBACK TURBO 270 AT6 (MY26) · patentado 2026","s":null,"o":55880000,"p":39278304,"f":2235200,"t":3352800,"d":false,"g":"pat"},{"c":"PAT","n":"PULSE IMPETUS 1.0T CVT (MY26) · patentado 2026","s":null,"o":50780000,"p":37856856,"f":2031200,"t":3046800,"d":false,"g":"pat"},{"c":"PAT","n":"STRADA RANCH T200 CVT · patentado 2026","s":null,"o":54180000,"p":40610240,"f":2167200,"t":3250800,"d":false,"g":"pat"},{"c":"PAT","n":"PULSE DRIVE 1.3 CVT (MY26) · patentado 2026","s":null,"o":45890000,"p":33518458,"f":1835600,"t":2753400,"d":false,"g":"pat"},{"c":"PAT","n":"FIAT 600 MHEV 1.2 AT · patentado 2026","s":null,"o":49340000,"p":36526400,"f":1973600,"t":2960400,"d":false,"g":"pat"},{"c":"PAT","n":"STRADA RANCH T200 CVT · patentado 2025","s":null,"o":54180000,"p":29624198,"f":2167200,"t":3250800,"d":false,"g":"pat"},{"c":"PAT","n":"STRADA ULTRA T200 CD CVT · patentado 2025","s":null,"o":54340000,"p":35296200,"f":2173600,"t":3260400,"d":false,"g":"pat"},{"c":"PAT","n":"TITANO ENDURANCE MT 4WD · patentado 2025","s":null,"o":61180000,"p":38085617,"f":2447200,"t":3670800,"d":false,"g":"pat"}];
+// Productos FCA, circular 018.26. filas: [plazo, TNA %, aporte CE %, cuota 1 cada $1.000 con IVA]
+// ltv: % del precio oficial Fiat que se puede financiar como máximo
+const PROD=[
+ {n:'Tasa fija $18M',t:'Fija',max:18e6,ltv:.8,m:null,r:[[18,0,11,56.22],[24,10.9,11,48.95],[36,20.9,11,41.58]]},
+ {n:'Tasa fija $24M',t:'Fija',max:24e6,ltv:.8,m:null,r:[[12,0,11,84.33],[18,8.9,11,61.76],[24,17.9,11,53.48],[36,25.9,11,45.05]]},
+ {n:'Tasa fija $28M',t:'Fija',max:28e6,ltv:.8,m:/CRONOS|PULSE|FASTBACK|TORO/,r:[[12,0,12,84.33],[18,0,12,56.22],[24,9.9,12,48.32],[36,18.9,12,40.21]]},
+ {n:'Promo UVA $30M',t:'UVA',max:30e6,ltv:.8,m:null,r:[[12,0,6,84.33],[18,0,10,56.22],[24,0,10,42.17],[36,0,12,28.11],[48,5.9,12,24.71],[60,9.9,12,23.11]]},
+ {n:'Titano $35M',t:'Fija',max:35e6,ltv:.8,m:/TITANO/,r:[[12,0,10,84.33],[18,13.9,10,64.95],[24,21.9,10,56.13],[36,28.9,10,47.18],[48,31.9,10,42.88],[60,34.9,10,41.64]]},
+ {n:'Tradicional',t:'Fija',max:null,ltv:.8,m:null,r:[[12,46.9,0,115.12],[18,46.9,0,87.19],[24,46.9,0,73.58],[36,46.9,0,60.64],[48,46.9,0,54.79],[60,46.9,0,51.70]]},
+ {n:'Tradicional 10%',t:'Fija',max:null,ltv:.8,m:null,r:[[12,23.5,10,99.40],[18,30.5,10,75.88],[24,33.5,10,64.03],[36,37.5,10,53.47],[48,39.5,10,48.79],[60,41.5,10,47.09]]},
+ {n:'Tradicional 15%',t:'Fija',max:null,ltv:.8,m:null,r:[[12,13.5,15,92.90],[18,22.5,15,70.54],[24,27.5,15,59.90],[36,33.5,15,50.52],[48,36.5,15,46.43],[60,37.5,15,43.76]]},
+ {n:'UVA Tradicional',t:'UVA',max:null,ltv:.7,m:null,r:[[12,23.9,0,99.66],[24,23.9,0,57.46],[36,23.9,0,43.65],[48,23.9,0,36.93],[60,23.9,0,33.04]]},
+ {n:'UVA Tradicional 10%',t:'UVA',max:null,ltv:.7,m:null,r:[[12,4.9,10,87.41],[24,12.9,10,50.23],[36,15.9,10,38.20],[48,17.9,10,32.67],[60,17.9,10,28.64]]},
+ {n:'UVA Tradicional 15%',t:'UVA',max:null,ltv:.7,m:null,r:[[12,0,13,84.33],[24,6.9,15,46.43],[36,12.9,15,36.22],[48,15.9,15,31.29],[60,16.9,15,27.92]]}
+];
+const PRENDA=.02, IVA=1.21, MIN=500000;
+const $=id=>document.getElementById(id);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={u:0,pv:UNITS[0].p,ant:15000000,usd:0,pat:true,sel:null,tab:1};
+try{const s=JSON.parse(localStorage.getItem('cotiz')||'null');if(s&&UNITS[s.u]){Object.assign(st,s);}}catch(e){}
+$('src').textContent=SRC;
+const fill=q=>{q=q.trim().toUpperCase();const o=UNITS.map((u,i)=>[u,i]).filter(([u])=>!q||u.n.toUpperCase().includes(q));
+ $('u').innerHTML=['0km','pat'].map(g=>{const xs=o.filter(([u])=>u.g===g);if(!xs.length)return'';return`<optgroup label="${g==='0km'?'0km – Lista Fiat':'Patentados – oferta'}">`+xs.map(([u,i])=>`<option value="${i}">${esc(u.n)}${u.d?' (discontinuado)':''}</option>`).join('')+'</optgroup>'}).join('');
+ if(o.some(([,i])=>i==st.u))$('u').value=st.u;else if(o.length){st.u=o[0][1];$('u').value=st.u;st.pv=UNITS[st.u].p;st.sel=null}};
+const calle=(u,pv,pat)=>pv+u.f+(pat?u.t:0);
+function opts(u,pv,A,pat){const pc=calle(u,pv,pat),out=[];
+ for(const p of PROD){if(p.m&&!p.m.test(u.n))continue;const cap=Math.min(p.max??Infinity,p.ltv*u.o);
+  for(const[pl,tna,ap,cf]of p.r){const k=PRENDA+ap/100*IVA,need=(pc-A)/(1-k),minA=pc-cap*(1-k);
+   let F=Math.min(Math.max(need,0),cap),ok=need<=cap&&need>=MIN,state=need<=0?'sin':need<MIN?'min':need>cap?'falta':'ok';
+   out.push({p,pl,tna,ap,cf,k,cap,F,need,minA,ok,state,falta:Math.max(0,minA-A),prenda:F*PRENDA,queb:F*ap/100*IVA,cuota:F/1000*cf,pc})}}
+ return out}
+function best(list){const ok=list.filter(o=>o.ok);return ok.sort((a,b)=>a.cuota-b.cuota)[0]||null}
+function render(){
+ const u=UNITS[st.u],A=st.ant+st.usd,L=opts(u,st.pv,A,st.pat);
+ let o=st.sel?L.find(x=>x.p.n===st.sel[0]&&x.pl===st.sel[1]):null; if(!o)o=best(L)||L.slice().sort((a,b)=>a.falta-b.falta)[0];
+ const pc=calle(u,st.pv,st.pat);
+ $('uinfo').textContent=`Precio oficial Fiat ${fmt(u.o)} · Precio Taraborelli ${fmt(u.p)}`+(u.s!=null?` · Stock ${u.s}`:'');
+ $('rk').textContent=u.n;
+ const tot=pc+(o?o.prenda+o.queb:0);
+ if(!o||o.state==='sin'){$('rh').textContent=A>=pc?'Le alcanza de contado':'Sin opción de crédito';}
+ else $('rh').textContent=o.state==='falta'?`Le faltan ${fmt(o.falta)} de anticipo`:`Financia ${fmt(o.F)} en ${o.pl} cuotas`;
+ $('big').innerHTML=o&&o.state!=='sin'?[[fmt(o.cuota),`Cuota 1 · ${esc(o.p.n)}`+(o.p.t==='UVA'?' (ajusta UVA)':' (fija)')],[o.tna.toLocaleString('es-AR')+' %','TNA'],[fmt(o.prenda+o.queb),'Prenda + quebranto'],[fmt(Math.max(o.minA,0)),'Anticipo mínimo con este producto']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join(''):`<div><b>${fmt(pc)}</b><span>Precio en calle</span></div>`;
+ const fin=o&&o.state!=='sin'?o.F*(1-o.k):0,gas=o&&o.state!=='sin'?o.prenda+o.queb:0,ant=Math.min(A,pc),T=ant+fin+gas||1;
+ $('bar').innerHTML=[['b-ant',ant,'Anticipo'],['b-fin',fin,'Financiado'],['b-gas',gas,'Gastos']].filter(x=>x[1]>0).map(([c,v,t])=>`<div class="${c}" style="flex:0 0 ${v/T*100}%">${v/T>.14?t+' '+Math.round(v/T*100)+'%':''}</div>`).join('');
+ let al='';
+ if(o&&o.state==='falta')al=`Con ${esc(o.p.n)} a ${o.pl} meses se pueden financiar hasta ${fmt(o.cap)}. Para llegar necesita ${fmt(o.minA)} de anticipo (tiene ${fmt(A)}).`;
+ if(o&&o.state==='min')al='El saldo es menor al mínimo financiable ($ 500.000): conviene que lo pague de contado.';
+ $('alert').innerHTML=al?`<div class="alert">${al}</div>`:'';
+ const rows=[['Precio de venta',st.pv],['Flete y formularios',u.f]];if(st.pat)rows.push(['Patentamiento',u.t]);rows.push(['Precio en calle',pc,1],['Anticipo + usado',-A]);
+ if(o&&o.state!=='sin'){rows.push([`Monto a financiar (${esc(o.p.n)}, ${o.pl} m)`,o.F],[`Prenda (2 %)`,o.prenda],[`Quebranto (${o.ap.toLocaleString('es-AR')} % + IVA)`,o.queb],['Total de la operación',tot,1])}
+ $('desg').innerHTML=rows.map(([a,b,t])=>`<tr${t?' class="tot"':''}><td>${a}</td><td>${b<0?'− '+fmt(-b):fmt(b)}</td></tr>`).join('');
+ // tabla productos
+ const only=$('only').checked;let cur='';
+ $('tp').innerHTML='<thead><tr><th>Producto</th><th>Plazo</th><th>TNA</th><th>Máx. a financiar</th><th>A financiar</th><th>Prenda</th><th>Quebranto</th><th>Cuota 1</th><th>Anticipo mínimo</th><th>Estado</th></tr></thead><tbody>'+
+ L.filter(x=>!only||x.ok).map(x=>{let g='';if(x.p.n!==cur){cur=x.p.n;g=`<tr class="grp"><td colspan="10">${esc(x.p.n)} · ${x.p.t==='UVA'?'UVA, cuota 1 ajustable':'tasa fija'} · hasta ${x.p.max?fmt(x.p.max)+' y ':''}${Math.round(x.p.ltv*100)} % del precio oficial</td></tr>`}
+  const e=x.state==='ok'?'<span class="si">Le alcanza</span>':x.state==='falta'?`<span class="no">Faltan ${fmt(x.falta)}</span>`:x.state==='min'?'Saldo bajo mínimo':'Contado';
+  const s=o&&x===o?' class="sel"':'';
+  return g+`<tr${s} data-p="${esc(x.p.n)}" data-l="${x.pl}"><td>${esc(x.p.n)}</td><td>${x.pl} meses</td><td>${x.tna.toLocaleString('es-AR')} %</td><td>${fmt(x.cap)}</td><td>${x.state==='sin'?'—':fmt(x.F)}</td><td>${fmt(x.prenda)}</td><td>${fmt(x.queb)}</td><td><b>${x.state==='sin'?'—':fmt(x.cuota)}</b></td><td>${fmt(Math.max(x.minA,0))}</td><td>${e}</td></tr>`}).join('')+'</tbody>';
+ // tabla unidades
+ const g=$('grp').value,sk=$('stk').checked;
+ const U=UNITS.map((v,i)=>({v,i})).filter(({v})=>(g==='all'||v.g===g)&&(!sk||v.s==null||v.s>0)).map(({v,i})=>{const L2=opts(v,v.p,A,st.pat);const m=L2.reduce((a,b)=>b.minA<a.minA?b:a);const b=best(L2);return{v,i,pc:calle(v,v.p,st.pat),m,b}}).sort((a,b)=>a.m.minA-b.m.minA);
+ $('tu').innerHTML='<thead><tr><th>Unidad</th><th>Stock</th><th>Precio en calle</th><th>Anticipo mínimo</th><th>Con qué producto</th><th>¿Le alcanza?</th><th>Cuota más baja</th></tr></thead><tbody>'+
+ U.map(x=>{const ok=x.b||A>=x.pc;return`<tr data-u="${x.i}"><td>${esc(x.v.n)}${x.v.d?'<span class="tag">discont.</span>':''}</td><td>${x.v.s==null?'—':x.v.s}</td><td>${fmt(x.pc)}</td><td>${fmt(Math.max(x.m.minA,0))}</td><td>${esc(x.m.p.n)} ${x.m.pl} m</td><td>${ok?'<span class="si">Sí</span>':`<span class="no">Faltan ${fmt(x.m.minA-A)}</span>`}</td><td>${x.b?fmt(x.b.cuota)+' · '+esc(x.b.p.n)+' '+x.b.pl+' m':A>=x.pc?'Contado':'—'}</td></tr>`}).join('')+'</tbody>';
+ $('foot').innerHTML='Cálculo: monto a financiar = (precio en calle − anticipo) ÷ (1 − prenda 2 % − quebranto con IVA). La cuota es la cuota 1 con IVA según el coeficiente de la circular; no incluye seguro automotor. En UVA la cuota se ajusta por índice UVA. Monto mínimo financiable $ 500.000. Al retirar se abonan alta de patente, grabado de cristales y oblea 0km. Precios y tasas sujetos a aprobación crediticia y a cambios de la circular.';
+ st.cur=o;try{localStorage.setItem('cotiz',JSON.stringify({u:st.u,pv:st.pv,ant:st.ant,usd:st.usd,pat:st.pat}))}catch(e){}
+}
+const setMoney=(id,v)=>{$(id).value=v?Math.round(v).toLocaleString('es-AR'):''};
+const sync=()=>{setMoney('pv',st.pv);setMoney('ant',st.ant);setMoney('usd',st.usd);$('pat').checked=st.pat};
+for(const id of['pv','ant','usd'])$(id).addEventListener('input',e=>{const p=e.target.selectionStart,l=e.target.value.length;st[id]=num(e.target.value);setMoney(id,st[id]);const d=e.target.value.length-l;try{e.target.setSelectionRange(p+d,p+d)}catch(_){}render()});
+$('u').addEventListener('change',e=>{st.u=+e.target.value;st.pv=UNITS[st.u].p;st.sel=null;sync();render()});
+$('q').addEventListener('input',e=>{fill(e.target.value);sync();render()});
+$('pat').addEventListener('change',e=>{st.pat=e.target.checked;render()});
+$('only').addEventListener('change',render);$('grp').addEventListener('change',render);$('stk').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{st.ant=0;st.usd=0;st.pv=UNITS[st.u].p;st.pat=true;st.sel=null;sync();render()});
+$('tp').addEventListener('click',e=>{const r=e.target.closest('tr[data-p]');if(!r)return;st.sel=[r.dataset.p,+r.dataset.l];render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('tu').addEventListener('click',e=>{const r=e.target.closest('tr[data-u]');if(!r)return;st.u=+r.dataset.u;st.pv=UNITS[st.u].p;st.sel=null;$('q').value='';fill('');sync();setTab(1);render();window.scrollTo({top:0})});
+const setTab=n=>{st.tab=n;$('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2);$('v1').hidden=n!==1;$('v2').hidden=n!==2};
+$('t1').addEventListener('click',()=>setTab(1));$('t2').addEventListener('click',()=>setTab(2));
+$('copy').addEventListener('click',async()=>{const u=UNITS[st.u],o=st.cur,pc=calle(u,st.pv,st.pat);
+ let t=`*${u.n}*\nPrecio en calle: ${fmt(pc)}${st.pat?' (incluye flete, formularios y patentamiento)':' (incluye flete y formularios)'}\nAnticipo: ${fmt(st.ant+st.usd)}${st.usd?` (incluye usado ${fmt(st.usd)})`:''}\n`;
+ if(o&&o.state==='ok')t+=`Financiás: ${fmt(o.F)} con ${o.p.n} en ${o.pl} cuotas\nCuota 1: ${fmt(o.cuota)}${o.p.t==='UVA'?' (ajusta por UVA)':' fija'} · TNA ${o.tna.toLocaleString('es-AR')} %\n`;
+ else if(o&&o.state==='falta')t+=`Para ${o.p.n} en ${o.pl} cuotas el anticipo mínimo es ${fmt(o.minA)}\n`;
+ t+='No incluye seguro automotor. Sujeto a aprobación crediticia.\nFiat Taraborelli Caballito';
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copiado'}catch(e){const ta=$('ta');ta.value=t;ta.select();try{document.execCommand('copy');$('copied').textContent='Copiado'}catch(_){$('copied').textContent='No se pudo copiar'}}
+ setTimeout(()=>$('copied').textContent='',2500)});
+$('f').addEventListener('submit',e=>e.preventDefault());
+// ---------- Presupuesto ----------
+const PRES={cli:'',ven:'',tel:''};
+try{Object.assign(PRES,JSON.parse(localStorage.getItem('cotiz_v')||'{}'));PRES.cli=''}catch(e){}
+let DL=null;(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}})();
+function presData(){const u=UNITS[st.u],o=st.cur,A=st.ant+st.usd,pc=calle(u,st.pv,st.pat);
+ const L=opts(u,st.pv,A,st.pat);let plan=o&&o.state!=='sin'?L.filter(x=>x.p===o.p&&x.ok):[];
+ if(o&&o.state==='ok'&&!plan.some(x=>x.pl===o.pl))plan.push(o);
+ plan.sort((a,b)=>a.pl-b.pl);
+ return{u,o,A,pc,plan}}
+function wrapLines(c,t,w){const ws=t.split(' ');const out=[];let l='';for(const x of ws){const tt=l?l+' '+x:x;if(c.measureText(tt).width>w&&l){out.push(l);l=x}else l=tt}if(l)out.push(l);return out}
+async function drawPres(){try{await document.fonts.ready}catch(e){}
+ const {u,o,A,pc,plan}=presData(),W=1080,S=2,cv=document.createElement('canvas');
+ const fin=o&&o.state==='ok';const nC=fin?plan.length:0,cardRows=Math.ceil(nC/3);
+ const H=2600;cv.width=W*S;cv.height=H*S;const c=cv.getContext('2d');c.scale(S,S);
+ const RED='#c8102e',INK='#141414',MUT='#5b5f66',F='Inter, Arial, sans-serif',D='Archivo, Arial Black, sans-serif';
+ c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle=RED;c.fillRect(0,0,W,190);
+ c.fillStyle='#fff';c.font=`600 22px ${F}`;c.fillText('FIAT TARABORELLI · CABALLITO',60,52);
+ c.font=`500 24px ${F}`;c.fillText('Presupuesto oficial – '+(fin?o.p.n:'Contado'),60,92);
+ c.font=`800 40px ${D}`;let y=140;for(const ln of wrapLines(c,u.n,W-120).slice(0,2)){c.fillText(ln,60,y);y+=44}
+ c.font=`500 20px ${F}`;c.fillText('Lista Noviembre 2026 | '+(st.pat?'Patenta Taraborelli':'Flete y formularios'),60,182);
+ y=240;c.fillStyle=INK;c.font=`500 22px ${F}`;
+ const fecha=new Date().toLocaleDateString('es-AR');c.fillStyle=MUT;c.fillText((PRES.cli?'Cliente: '+PRES.cli+'   ·   ':'')+'Fecha: '+fecha,60,y);
+ y+=30;c.fillStyle=RED;c.fillRect(60,y,W-120,52);c.fillStyle='#fff';c.font=`700 24px ${F}`;c.fillText(u.n.length>48?u.n.slice(0,48)+'…':u.n,80,y+35);y+=52;
+ const rows=[['Precio en calle',pc,'']];
+ if(fin){rows.push(['Monto a financiar',o.F,'−'],['Diferencia',pc-o.F,'='],['Prenda y gastos de otorgamiento',o.prenda+o.queb,'+'])}
+ if(st.usd)rows.push(['Usado en parte de pago',st.usd,'−']);
+ c.font=`500 24px ${F}`;
+ for(const[a,b,s]of rows){c.fillStyle='#f5f5f6';c.fillRect(60,y,W-120,58);c.fillStyle=INK;c.fillText((s?s+'  ':'')+a,80,y+38);c.textAlign='right';c.fillText(fmt(b),W-80,y+38);c.textAlign='left';c.strokeStyle='#e3e4e6';c.beginPath();c.moveTo(60,y+58);c.lineTo(W-60,y+58);c.stroke();y+=58}
+ const tot=fin?pc-o.F+o.prenda+o.queb-st.usd:pc-st.usd;
+ c.fillStyle=RED;c.fillRect(60,y,W-120,64);c.fillStyle='#fff';c.font=`800 28px ${D}`;c.fillText('Total a pagar',80,y+42);c.textAlign='right';c.fillText(fmt(tot),W-80,y+42);c.textAlign='left';y+=96;
+ if(fin){c.fillStyle=INK;c.font=`700 24px ${F}`;c.fillText(o.p.t==='UVA'?'Cuotas (cuota 1, ajusta por UVA)':'Cuotas fijas',60,y);y+=22;
+  const cw=(W-120-40)/3;plan.forEach((x,i)=>{const cx=60+(i%3)*(cw+20),cy=y+Math.floor(i/3)*150;c.fillStyle='#fbe7ea';c.fillRect(cx,cy,cw,128);if(x.pl===o.pl){c.strokeStyle=RED;c.lineWidth=3;c.strokeRect(cx+1.5,cy+1.5,cw-3,125)}c.fillStyle=RED;c.font=`800 32px ${D}`;c.fillText(x.pl+' x '+fmt(x.cuota),cx+18,cy+58);c.font=`600 20px ${F}`;c.fillText('TNA '+x.tna.toLocaleString('es-AR')+' %',cx+18,cy+92);c.fillStyle=MUT;c.font=`500 16px ${F}`;c.fillText('Financia '+fmt(x.F),cx+18,cy+116)});
+  y+=cardRows*150+10}
+ const notes=['Al retirar se abonan alta de patente, grabado de cristales y oblea 0km.'];
+ if(fin&&o.p.t==='UVA')notes.push('Cuotas UVA se ajustan mensualmente por índice UVA.');
+ notes.push('No incluye seguro automotor.');if(fin)notes.push('Sujeto a aprobación crediticia. Precios y tasas vigentes a la fecha.');
+ c.fillStyle=MUT;c.font=`400 19px ${F}`;for(const n of notes){c.fillText('• '+n,60,y);y+=30}
+ y+=14;c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(60,y);c.lineTo(W-60,y);c.stroke();y+=40;
+ c.fillStyle=INK;c.font=`700 24px ${F}`;c.fillText(PRES.ven||'Asesor comercial',60,y);c.font=`500 20px ${F}`;c.fillStyle=MUT;c.fillText([PRES.tel,'Fiat Taraborelli · Av. Rivadavia 6150, Caballito'].filter(Boolean).join('   ·   '),60,y+30);
+ const Hf=Math.ceil(y+62),out=document.createElement('canvas');out.width=W*S;out.height=Hf*S;out.getContext('2d').drawImage(cv,0,0);return out}
+let CV=null;
+async function refreshPres(){CV=await drawPres();$('pimg').src=CV.toDataURL('image/png')}
+function presText(){const {u,o,pc}=presData();let t=`*Presupuesto – ${u.n}*\n`+(PRES.cli?`Cliente: ${PRES.cli}\n`:'')+`Precio en calle: ${fmt(pc)}\n`;
+ if(o&&o.state==='ok'){const {plan}=presData();t+=`Monto a financiar: ${fmt(o.F)} (${o.p.n})\nDiferencia: ${fmt(pc-o.F)}\nPrenda y gastos de otorgamiento: ${fmt(o.prenda+o.queb)}\n`+(st.usd?`Usado en parte de pago: −${fmt(st.usd)}\n`:'')+`*Total a pagar: ${fmt(pc-o.F+o.prenda+o.queb-st.usd)}*\n`+plan.map(x=>`${x.pl} x ${fmt(x.cuota)} · TNA ${x.tna.toLocaleString('es-AR')} %`).join('\n')+(o.p.t==='UVA'?'\nCuotas UVA se ajustan por índice UVA.':'')+'\n'}
+ t+='No incluye seguro automotor. Sujeto a aprobación crediticia.\n'+[PRES.ven,PRES.tel].filter(Boolean).join(' · ')+'\nFiat Taraborelli Caballito';return t}
+const fname=ext=>('Presupuesto '+UNITS[st.u].n.split(' ').slice(0,3).join(' ')+(PRES.cli?' '+PRES.cli:'')).replace(/[^\wÁÉÍÓÚÑáéíóúñ .-]/g,'')+'.'+ext;
+async function save(kind){const m=$('mmsg');m.textContent='';if(!CV)return;
+ try{let data;if(kind==='png'){data=await new Promise(r=>CV.toBlob(r,'image/png'))}else{const J=window.jspdf?.jsPDF;if(!J){m.textContent='No se pudo generar el PDF';return}const w=210,h=w*CV.height/CV.width;const doc=new J({unit:'mm',format:[w,Math.max(h,100)]});doc.addImage(CV.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h);data=doc.output('blob')}
+  if(DL){await DL.save({filename:fname(kind),data})}else{const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=fname(kind);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}m.textContent='Listo'}catch(e){m.textContent='No se descargó'}}
+$('pres').addEventListener('click',async()=>{$('cli').value=PRES.cli;$('ven').value=PRES.ven;$('tel').value=PRES.tel;$('mod').hidden=false;await refreshPres();$('cli').focus()});
+for(const k of['cli','ven','tel'])$(k).addEventListener('input',e=>{PRES[k]=e.target.value;try{localStorage.setItem('cotiz_v',JSON.stringify({ven:PRES.ven,tel:PRES.tel}))}catch(_){}clearTimeout(PRES._t);PRES._t=setTimeout(refreshPres,250)});
+$('mclose').addEventListener('click',()=>{$('mod').hidden=true});
+$('mod').addEventListener('click',e=>{if(e.target.id==='mod')$('mod').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('mod').hidden=true});
+$('dpng').addEventListener('click',()=>save('png'));$('dpdf').addEventListener('click',()=>save('pdf'));
+$('ctx').addEventListener('click',async()=>{const t=presText();try{await navigator.clipboard.writeText(t);$('mmsg').textContent='Texto copiado'}catch(e){const ta=$('ta');ta.value=t;ta.select();try{document.execCommand('copy');$('mmsg').textContent='Texto copiado'}catch(_){$('mmsg').textContent='No se pudo copiar'}}});
+fill('');sync();render();
+}
+</script>
+</body>
+</html>
