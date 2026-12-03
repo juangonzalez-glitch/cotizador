@@ -298,5 +298,13 @@ $('ctx').addEventListener('click',async()=>{const t=presText();try{await navigat
 fill('');sync();render();
 }
 </script>
+<script>
+(function(){const B='20261203165656';
+async function chk(){try{const j=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+ const u=new URL(location.href);
+ if(j.v&&j.v!==B&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}}
+chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+window.addEventListener('pageshow',e=>{if(e.persisted)chk()});setInterval(chk,600000)})();
+</script>
 </body>
 </html>
