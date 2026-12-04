@@ -159,7 +159,6 @@ const PROD=[
  {n:'Tasa fija $28M',t:'Fija',max:28e6,ltv:.8,m:/CRONOS|PULSE|FASTBACK|TORO/,r:[[12,0,12,84.33],[18,0,12,56.22],[24,12.9,12,50.23],[36,19.9,12,40.89]]},
  {n:'Promo UVA $30M',t:'UVA',max:30e6,ltv:.8,m:null,r:[[12,0,6,84.33],[18,0,10,56.22],[24,0,10,42.17],[36,2.9,12,29.87],[48,5.9,12,24.71],[60,9.9,12,23.11]]},
  {n:'Titano $35M',t:'Fija',max:35e6,ltv:.8,m:/TITANO/,r:[[12,2.9,10,86.15],[18,15.9,10,66.24],[24,22.9,10,56.79],[36,29.9,10,47.90],[48,32.9,10,43.64],[60,34.9,10,41.64]]},
- {n:'Tradicional 15%',t:'Fija',max:null,ltv:.8,m:null,r:[[12,15.9,15,94.44],[18,24.9,15,72.13],[24,29.9,15,61.54],[36,35.9,15,52.28],[48,38.9,15,48.32],[60,39.9,15,45.75]]},
  {n:'UVA Tradicional',t:'UVA',max:null,ltv:.7,m:null,r:[[12,24.9,0,100.32],[24,24.9,0,58.14],[36,24.9,0,44.35],[48,24.9,0,37.66],[60,24.9,0,33.79]]},
  {n:'UVA Tradicional 10%',t:'UVA',max:null,ltv:.7,m:null,r:[[12,4.9,10,87.41],[24,13.9,10,50.88],[36,16.9,10,38.87],[48,17.9,10,32.67],[60,17.9,10,28.64]]}
 ];
@@ -296,7 +295,7 @@ fill('');sync();render();
 }
 </script>
 <script>
-(function(){const B='20261204125510';
+(function(){const B='20261204125744';
 async function chk(){try{const j=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
  const u=new URL(location.href);
  if(j.v&&j.v!==B&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString())}}catch(e){}}
